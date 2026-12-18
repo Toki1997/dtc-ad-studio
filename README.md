@@ -14,6 +14,6 @@ Start with `SETUP.md` (15 minutes), then `BRAND.md` and your first product line 
 | Share with a teammate | `git push`, they clone it, `bash tools/sync.sh` keeps everyone in step |
 
 ## What is inside
-`CLAUDE.md` (what Claude reads first) · `RULES.md`, `RULES-PROPOSED.md`, `TEAM.md`, `RUNBOOK.md`, `BRAND.md` · `skills/` (7 skills) ·
+`CLAUDE.md` (what Claude reads first) · `RULES.md`, `RULES-PROPOSED.md`, `TEAM.md`, `RUNBOOK.md`, `BRAND.md` · `skills/` (14 skills) ·
 `tools/` (`app.py` review app, `hook_bank.py`, `feedback_new.py`, `script_lint.py`, `sync.sh`, `app_push.sh`, `doctor.sh`, `adkit/` the ad builder) ·
 `lines/`, `bibles/`, `hooks/`, `feedback/`, `learnings/`, `vault/` (your data, empty at the start) · `jobs/examples/` two real ad configs.

@@ -24,13 +24,19 @@ Talk in the language of the person you work with. Everything written into this r
 ## Skills
 | Job | Skill |
 |---|---|
-| Always first | `RULES.md` (= `skills/dtc-rules`) |
+| Always first | `RULES.md` (= `skills/dtc-rules`), `skills/dtc-creative-director` (the router) |
+| New ideas, new doors | `skills/dtc-concept-engine` |
+| Competitors, teardowns, review and comment mining | `skills/dtc-research-miner` |
+| Brief for an editor, creator or AI tool | `skills/dtc-editor-brief` |
+| Rip a proven video (competitor or our winner), new hooks on a winner body | `skills/dtc-video-rip` |
 | Finished AI ad end to end (reference body, UGC inserts, hooks, VO, music, text) | `skills/dtc-ugc-ad-kit` + `tools/adkit/` |
 | Hooks and headlines, the hook bank | `skills/dtc-hook-bank` |
-| Feedback becomes learning | `skills/dtc-feedback-loop` |
 | Product facts per line | `skills/dtc-product-bible` + `bibles/` |
 | Claims, IP, platform policy, offer accuracy | `skills/dtc-claims-check` |
 | Lint, 4-agent panel, reviewer | `skills/dtc-panel-review` |
+| Concept IDs, statuses, verdicts | `skills/dtc-concept-test-log` |
+| Results, kill / fix / iterate, weekly review | `skills/dtc-performance-iteration` |
+| Something is wrong: feedback becomes a rule | `skills/dtc-feedback-loop` |
 
 ## Folders
 `lines/` one config per product line · `bibles/` product truth · `hooks/hook_bank.json` every hook with parent and results ·
