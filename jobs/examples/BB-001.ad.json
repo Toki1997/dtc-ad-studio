@@ -1,0 +1,286 @@
+{
+ "job": "BB-001",
+ "product": "3D Printed Banana Bowl with Gold Ingots (test, Vietnam Tet)",
+ "line": "test",
+ "workdir": "renders/BB-001",
+ "out_dir": "out",
+ "export_dir": "~/Downloads/Dec 18_Banana Bowl_Me",
+ "export_name": "Dec 18_Banana Bowl_Me",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "loudness": -14,
+ "theme": {
+  "note": "Vietnam Tet: white words, gold highlight, red glow. Kanit Bold has every Vietnamese glyph (Impact and Poppins do not).",
+  "font": "brand/fonts/Kanit-Bold.ttf",
+  "line_height": 1.22,
+  "main": [
+   255,
+   255,
+   255
+  ],
+  "accent": [
+   255,
+   206,
+   64
+  ],
+  "glow": [
+   225,
+   30,
+   30
+  ],
+  "stroke": [
+   80,
+   0,
+   0
+  ],
+  "badge": [
+   220,
+   30,
+   30
+  ],
+  "button_from": [
+   215,
+   25,
+   25
+  ],
+  "button_to": [
+   255,
+   140,
+   0
+  ]
+ },
+ "body": {
+  "clips_dir": "clips",
+  "note": "Remake of the gold ingot reference: A pour into bowl (ref S1), B shelf display + sunlit home (ref S2), C handfuls + pour + shop + gift (ref S3-S5), D Tet table hero, slowed (ref S6, P11).",
+  "shots": [
+   [
+    "A",
+    "a1",
+    0.0,
+    1.4
+   ],
+   [
+    "A",
+    "a3",
+    0.0,
+    1.0
+   ],
+   [
+    "A",
+    "a2",
+    0.0,
+    1.0
+   ],
+   [
+    "B",
+    "b1",
+    0.0,
+    1.2
+   ],
+   [
+    "B",
+    "b2",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "u1",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "u2",
+    0.0,
+    1.0
+   ],
+   [
+    "C",
+    "c1",
+    0.0,
+    1.1
+   ],
+   [
+    "C",
+    "c2",
+    0.0,
+    1.0
+   ],
+   [
+    "C",
+    "c3",
+    0.0,
+    1.1
+   ],
+   [
+    "C",
+    "u3",
+    0.0,
+    1.0
+   ],
+   [
+    "C",
+    "u4",
+    0.0,
+    1.2
+   ],
+   [
+    "D",
+    "d1",
+    0.0,
+    2.0,
+    1.3
+   ],
+   [
+    "D",
+    "d2",
+    0.0,
+    2.8,
+    1.1
+   ]
+  ],
+  "first_transition": [
+   "wipeleft",
+   0.15
+  ],
+  "part_transitions": {
+   "B": [
+    "fadewhite",
+    0.22
+   ],
+   "C": [
+    "zoomin",
+    0.22
+   ],
+   "D": [
+    "fadewhite",
+    0.25
+   ]
+  },
+  "inner_transitions": [
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothleft",
+    0.14
+   ],
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothright",
+    0.14
+   ]
+  ]
+ },
+ "body_audio": {
+  "volume": 0.5,
+  "note": "the clips' own clinks under the music (no VO in this ad)"
+ },
+ "vo": {},
+ "music": {
+  "file": "final/music.mp3",
+  "volume": 0.5,
+  "duck": false,
+  "prompt": "Joyful Vietnamese Tet instrumental, dan tranh and bamboo flute over light festive drums and bells, upbeat, no vocals"
+ },
+ "sfx": {
+  "whoosh": "../../sfx/whoosh.mp3",
+  "whoosh_vol": 0.5,
+  "click": "../../sfx/click.mp3",
+  "click_vol": 0.3
+ },
+ "hook_text": {
+  "kind": "pop",
+  "y": 190,
+  "size": 72
+ },
+ "text": [
+  {
+   "clock": "body",
+   "t0": 0.2,
+   "t1": 2.9,
+   "kind": "slash",
+   "text": "TẾT NÀY BÀY GÌ|[CHO NHÀ THÊM LỘC?]",
+   "y": 960,
+   "size": 66
+  },
+  {
+   "clock": "body",
+   "t0": 3.1,
+   "t1": 5.0,
+   "kind": "pop",
+   "text": "BÁT CHUỐI VÀNG|[IN 3D]",
+   "y": 960,
+   "size": 80
+  },
+  {
+   "clock": "body",
+   "t0": 5.2,
+   "t1": 6.9,
+   "kind": "slash",
+   "text": "ĐẸP NỔI BẬT|[GÓC PHÒNG KHÁCH]",
+   "y": 960,
+   "size": 68
+  },
+  {
+   "clock": "body",
+   "t0": 7.05,
+   "t1": 9.7,
+   "kind": "pop",
+   "text": "ĐẦY ẮP|[THỎI VÀNG]",
+   "y": 960,
+   "size": 92
+  },
+  {
+   "clock": "body",
+   "t0": 9.85,
+   "t1": 11.7,
+   "kind": "slash",
+   "text": "QUÀ TẾT|[Ý NGHĨA]",
+   "y": 960,
+   "size": 92
+  },
+  {
+   "clock": "body",
+   "t0": 11.9,
+   "t1": 14.2,
+   "kind": "pop",
+   "text": "CHUỐI BAO BỌC|[VÀNG ĐẦY NHÀ]",
+   "y": 960,
+   "size": 72
+  },
+  {
+   "clock": "body",
+   "t0": 14.35,
+   "t1": 15.9,
+   "kind": "pop",
+   "text": "[TÀI LỘC] CẢ NĂM",
+   "y": 960,
+   "size": 80
+  },
+  {
+   "clock": "body",
+   "t0": 16.0,
+   "kind": "cta",
+   "label": "MUA NGAY",
+   "y": 1030
+  }
+ ],
+ "hooks": [
+  {
+   "n": 1,
+   "file": "hooks/hook1.mp4",
+   "dur": 3.0,
+   "text": "CHUỐI VÀNG|[ÔM TRỌN TÀI LỘC]",
+   "line": "(no speech: ingots raining into the bowl, clinks)"
+  }
+ ]
+}

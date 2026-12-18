@@ -1,0 +1,1 @@
+Put a file per ad here: `<line>/<name>.md` with where it ran, the transcript, the numbers and why it won (or why a competitor ad is worth copying). Use `vault/library/<line>/` for anything the team adds (organic videos, references).

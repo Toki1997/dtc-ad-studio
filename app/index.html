@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DTC Ad Studio</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e3e1dc;--acc:#d9341f;--ok:#1f8a4c;--warn:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0}nav{display:flex;gap:4px;flex:1}nav button{border:0;background:none;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--mut)}
+nav button.on{background:var(--ink);color:#fff}select,input,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+main{padding:20px;max-width:1280px;margin:auto}.row{display:flex;gap:20px;align-items:flex-start}
+.jobs{width:260px;flex:none;display:flex;flex-direction:column;gap:8px}.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.job.on{border-color:var(--ink)}.job b{display:block}.job small{color:var(--mut)}.pane{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:14px 0 8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.v{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fafaf8}
+video{width:100%;border-radius:8px;background:#000;aspect-ratio:9/16;object-fit:contain}.v .t{font-weight:600;margin:6px 0 2px;white-space:pre-line}.v .m{color:var(--mut);font-size:12px}
+.btns{display:flex;gap:6px;margin-top:8px}.btns button,.b{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit}
+.btns .a:hover,.b.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btns .f:hover{background:var(--warn);color:#fff}.btns .r:hover{background:var(--acc);color:#fff}
+.badge{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}.approve{background:#dff3e6;color:var(--ok)}.fix{background:#fbefd5;color:var(--warn)}.reject{background:#fbe0dc;color:var(--acc)}
+.steps span{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}.steps .done{background:#dff3e6}.steps .doing{background:#fbefd5}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#faf9f6;font-size:12px;color:var(--mut)}
+.form{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.form .w{grid-column:1/-1}.form label{display:block;font-size:12px;color:var(--mut)}.form input,.form textarea,.form select{width:100%}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}.note{color:var(--mut)}.warn{color:var(--warn)}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;max-width:420px;white-space:pre-wrap;display:none}
+</style></head><body>
+<header><h1>DTC Ad Studio</h1>
+<nav><button data-t="studio" class="on">Studio</button><button data-t="hooks">Hook bank</button><button data-t="feedback">Feedback</button><button data-t="rules">Rules</button></nav>
+<label class="note">You are <select id="me"></select></label></header>
+<main id="main"></main><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null, tab='studio', jobId=null, me=localStorage.me||'';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',4500)}
+async function api(p,b){const r=await fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{});return r.json()}
+async function load(){S=await api('/api/state');const names=[...new Set([S.me,S.config.owner,...S.config.people,...S.cards.map(c=>c.made_by)].filter(Boolean))];
+ if(!me||!names.includes(me))me=S.me||names[0]||'';const sel=$('#me');sel.innerHTML=names.map(n=>`<option ${n==me?'selected':''}>${esc(n)}</option>`).join('')||'<option>(set git user.name)</option>';render()}
+$('#me').onchange=e=>{me=e.target.value;localStorage.me=me;render()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));render()});
+function render(){({studio,hooks,feedback,rules})[tab]()}
+function badge(job,item){const d=(S.decisions[job]||{})[item];return d?`<span class="badge ${d.decision}" title="${esc(d.who+' '+d.at+(d.note?': '+d.note:''))}">${d.decision} · ${esc(d.who)}</span>`:''}
+function studio(){
+ if(!S.cards.length){$('#main').innerHTML='<div class="card"><h2>No jobs yet</h2><p>Make an ad with Claude (skill <b>dtc-ugc-ad-kit</b>). It writes <code>jobs/&lt;JOB&gt;.card.json</code> and runs <code>tools/app_push.sh</code>, then the job shows up here.</p></div>';return}
+ if(!jobId||!S.cards.find(c=>c.id==jobId))jobId=S.cards[0].id;const c=S.cards.find(x=>x.id==jobId);
+ const media=p=>p?'/'+esc(p):'';
+ const vid=(item,title,meta,src)=>`<div class="v">${src?`<video controls preload="metadata" src="${media(src)}"></video>`:'<div class="note">no video yet</div>'}<div class="t">${esc(title)}${badge(c.id,item)}</div><div class="m">${esc(meta)}</div>
+  <div class="btns"><button class="a" onclick="decide('${c.id}','${item}','approve')">Approve</button><button class="f" onclick="note('${c.id}','${item}','fix')">Fix</button><button class="r" onclick="note('${c.id}','${item}','reject')">Reject</button></div></div>`;
+ $('#main').innerHTML=`<div class="row"><div class="jobs">${S.cards.map(x=>`<div class="job ${x.id==jobId?'on':''}" onclick="jobId='${x.id}';render()"><b>${esc(x.id)} · ${esc(x.hero)}</b><small>${esc(x.made)} · ${esc(x.made_by)} · ${esc(x.status||'')}</small></div>`).join('')}</div>
+ <div class="pane"><div class="card"><h2>${esc(c.id)} · ${esc(c.hero)}</h2><div class="note">${esc(c.product||'')} · ${esc(c.line||'')} · by ${esc(c.made_by)} · credits ${esc(c.credits||'')}</div>
+ <p>${esc(c.summary||'')}</p>${c.now?`<p><b>Now:</b> ${esc(c.now)}</p>`:''}
+ <div class="steps">${(c.steps||[]).map(s=>`<span class="${esc(s.s)}">${esc(s.t)}</span>`).join('')}</div>
+ ${(c.checks||[]).map(k=>`<div class="${k.warn?'warn':''}">${k.warn?'⚠ ':'✓ '}${esc(k.text)}</div>`).join('')}
+ ${c.truth?`<h3>Product truth</h3>${Object.entries(c.truth).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}`:''}
+ ${c.made_by!==me?`<p class="note">${esc(c.made_by)} makes and approves this job; you can still leave notes.</p>`:''}</div>
+ <div class="card"><h3>Hooks (finished ads)</h3><div class="grid">${(c.hooks||[]).map(h=>vid('hook:'+h.n,`H${h.n}: ${(h.on_screen||'').replace('|','\n')}`,[h.angle,h.change].filter(Boolean).join(' · '),h.final||h.video)).join('')||'<span class="note">none yet</span>'}</div></div>
+ <div class="card"><h3>Body parts</h3><div class="grid">${(c.body||[]).map(b=>vid('body:'+b.n,`${b.t||''} ${b.kind||''}`,b.what||'',b.video)).join('')||'<span class="note">none yet</span>'}</div>${c.body_note?`<p class="note">${esc(c.body_note)}</p>`:''}</div>
+ ${c.exported?`<p class="note">Exported: ${esc(c.exported)}</p>`:''}</div></div>`}
+async function decide(job,item,decision,note_,scope,good){const r=await api('/api/decision',{job,item,who:me,decision,note:note_||'',scope,good});await load();if(note_)toast(r.out)}
+function note(job,item,decision){const t=prompt(`${decision==='fix'?'What must change?':'Why reject?'} (their words become feedback)`);if(!t)return;
+ const fut=confirm('Should this also apply to FUTURE ads (a rule)?\nOK = yes, future ads\nCancel = only this video');let good=t;if(fut)good=prompt('What does good look like? (one sentence)',t)||t;decide(job,item,decision,t,fut?'future':'video',good)}
+function hooks(){const lines=[...new Set(S.hooks.map(h=>h.line))];const f=hooks.f||'';const rows=S.hooks.filter(h=>!f||h.line==f).sort((a,b)=>(b.results?.purchases||0)-(a.results?.purchases||0));
+ $('#main').innerHTML=`<div class="card"><h2>Hook bank</h2><p class="note">Every hook has a parent. Add every hook Claude or you write; add results after launch.</p>
+ <div class="form"><div><label>Line</label><input id="hl" list="ll" value="${esc(f)}"><datalist id="ll">${[...new Set([...S.lines.map(l=>l.id),...lines])].map(l=>`<option>${esc(l)}</option>`).join('')}</datalist></div>
+ <div class="w"><label>On-screen text (| = line break)</label><input id="hs"></div><div class="w"><label>Spoken line</label><input id="hp"></div>
+ <div><label>Parent hook id (or none)</label><input id="hpa" list="hl2"><datalist id="hl2">${S.hooks.map(h=>`<option>${h.id}</option>`).join('')}</datalist></div>
+ <div><label>Source</label><input id="hso" placeholder="ours or competitor:brand"></div><div><label>Ad name / link</label><input id="had"></div>
+ <div><label>&nbsp;</label><button class="b ok" onclick="addHook()">Add hook</button></div></div></div>
+ <div style="margin:10px 0">Filter line: <select onchange="hooks.f=this.value;hooks()"><option value="">all</option>${lines.map(l=>`<option ${l==f?'selected':''}>${esc(l)}</option>`).join('')}</select> <span class="note">${rows.length} hooks</span></div>
+ <table><tr><th>ID</th><th>Line</th><th>On screen</th><th>Spoken</th><th>Parent</th><th>Purchases</th><th>CPA</th><th>CTR</th><th>Window</th><th></th></tr>
+ ${rows.map(h=>{const r=h.results||{};return`<tr><td>${esc(h.id)}</td><td>${esc(h.line)}</td><td>${esc((h.on_screen||'').replace('|',' / '))}</td><td>${esc(h.spoken)}</td><td>${esc(h.parent||'')}</td><td>${esc(r.purchases??'')}</td><td>${esc(r.cpa??'')}</td><td>${esc(r.ctr??'')}</td><td>${esc(r.window||'')}</td><td><button class="b" onclick="addRes('${h.id}')">+ results</button></td></tr>`}).join('')}</table>`}
+async function addHook(){const r=await api('/api/hook',{line:$('#hl').value,on_screen:$('#hs').value,spoken:$('#hp').value,parent:$('#hpa').value,source:$('#hso').value,ad:$('#had').value});toast(r.out);await load()}
+async function addRes(id){const v=prompt('Results for '+id+':  window; purchases; cpa; ctr; hook rate  (e.g.  Nov 1-30; 120; 18.4; 1.9; 31)');if(!v)return;const[w,p,c,t,h]=v.split(';').map(x=>x.trim());const r=await api('/api/hook_result',{id,window:w,purchases:p,cpa:c,ctr:t,hook_rate:h});toast(r.out);await load()}
+function feedback(){$('#main').innerHTML=`<div class="card"><h2>File feedback</h2><p class="note">Fixes the record: feedback file, mistakes row, ${esc(S.config.owner||'owner')==me?'and a RULE (you are the owner)':'and a proposed rule for the owner'}.</p>
+ <div class="form"><div><label>Job</label><input id="fj" list="jl"><datalist id="jl">${S.cards.map(c=>`<option>${esc(c.id)}</option>`).join('')}</datalist></div><div><label>Line</label><input id="fl" list="ll2"><datalist id="ll2">${S.lines.map(l=>`<option>${esc(l.id)}</option>`).join('')}<option>all</option></datalist></div>
+ <div><label>Type</label><select id="ft"><option value="rule">rule (applies to future ads)</option><option value="preference">preference (taste)</option><option value="fix-only">fix only (this video)</option></select></div>
+ <div class="w"><label>What they said (their words)</label><textarea id="fs" rows="2"></textarea></div><div class="w"><label>What was wrong (BAD)</label><textarea id="fb" rows="2"></textarea></div><div class="w"><label>What good looks like (GOOD)</label><textarea id="fg" rows="2"></textarea></div>
+ <div><button class="b ok" onclick="addFb()">Save feedback</button></div></div><p class="note">After saving, ask Claude: "wire the new feedback into the skills" so the step that missed it learns.</p></div>
+ <h3>History</h3><table><tr><th>Date</th><th>Who</th><th>Job</th><th>Line</th><th>Status</th><th>BAD</th><th>GOOD</th></tr>${S.feedback.map(f=>`<tr><td>${esc(f.date)}</td><td>${esc(f.who)}</td><td>${esc(f.job)}</td><td>${esc(f.line)}</td><td>${esc(f.status)}</td><td>${esc(f.bad)}</td><td>${esc(f.good)}</td></tr>`).join('')||'<tr><td colspan=7 class="note">nothing yet</td></tr>'}</table>`}
+async function addFb(){const r=await api('/api/feedback',{who:me,job:$('#fj').value,line:$('#fl').value,type:$('#ft').value,said:$('#fs').value,bad:$('#fb').value,good:$('#fg').value,rule:true});toast(r.out);await load()}
+function rules(){$('#main').innerHTML=`<h3>RULES.md</h3><pre>${esc(S.rules)}</pre><h3>Proposed (waiting for the owner)</h3><pre>${esc(S.proposed)}</pre><h3>Patterns</h3><pre>${esc(S.patterns)}</pre>`}
+load();setInterval(()=>{if(!document.hidden&&!document.querySelector('video:not([paused])')){}},60000);
+</script></body></html>

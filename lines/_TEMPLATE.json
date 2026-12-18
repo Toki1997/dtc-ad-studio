@@ -1,0 +1,14 @@
+{
+  "id": "my-line",
+  "name": "Human readable line name",
+  "collection": "https://yourstore.com/collections/...",
+  "material": "What it is made of and how it looks on camera",
+  "use": "How it is used, step by step in one or two sentences",
+  "box": "Does the product page show a box? If not, open on the product itself",
+  "kit_includes": "Everything that comes with it, with colours",
+  "ad_name_rule": "<ID> - Mon D - <Line> - <Product> - <Maker> - H<n>",
+  "cpa_cap": 20,
+  "currency": "USD",
+  "banned": ["words that may not appear in this line's ads"],
+  "bible": "bibles/my-line.md"
+}

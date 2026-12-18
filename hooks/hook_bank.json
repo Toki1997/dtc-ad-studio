@@ -1,0 +1,4 @@
+{
+  "_how": "Every hook has a parent (null only for a first-of-its-kind hook). Add results after launch with tools/hook_bank.py result. Competitor hooks: source = competitor:<brand>.",
+  "hooks": []
+}

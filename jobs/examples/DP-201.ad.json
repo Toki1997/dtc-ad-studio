@@ -1,0 +1,403 @@
+{
+ "job": "DP-201",
+ "product": "Jujutsu Kaisen - Diamond Painting Kit",
+ "line": "diamond-painting",
+ "workdir": "renders/DP-201",
+ "out_dir": "out_kit",
+ "export_dir": "~/Downloads/Dec 17_Jujutsu Kaisen Diamond Painting_Me",
+ "export_name": "Dec 17_Jujutsu Kaisen Diamond Painting_Me",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "loudness": -14,
+ "theme": {
+  "note": "Jujutsu Kaisen cursed energy: white words, pink highlight, blue glow",
+  "font": "brand/fonts/Kanit-Bold.ttf",
+  "main": [
+   255,
+   255,
+   255
+  ],
+  "accent": [
+   255,
+   84,
+   140
+  ],
+  "glow": [
+   70,
+   170,
+   255
+  ],
+  "stroke": [
+   12,
+   10,
+   30
+  ],
+  "badge": [
+   236,
+   38,
+   84
+  ],
+  "button_from": [
+   40,
+   120,
+   255
+  ],
+  "button_to": [
+   150,
+   70,
+   255
+  ]
+ },
+ "body": {
+  "clips_dir": "clips",
+  "note": "part, clip, start s, length s, speed (1.3 = 30% slower). A open roll, B kit + first diamonds, C placing + sparkle, D finished. P11: finish and review shots slower.",
+  "shots": [
+   [
+    "A",
+    "c01",
+    0.0,
+    0.9
+   ],
+   [
+    "A",
+    "c02",
+    0.0,
+    1.1
+   ],
+   [
+    "A",
+    "c03",
+    0.0,
+    1.5
+   ],
+   [
+    "A",
+    "c04",
+    0.0,
+    0.9
+   ],
+   [
+    "A",
+    "c13",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "c05",
+    0.0,
+    0.9
+   ],
+   [
+    "B",
+    "c06",
+    0.0,
+    0.7
+   ],
+   [
+    "B",
+    "c07",
+    0.0,
+    1.4
+   ],
+   [
+    "B",
+    "c14",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "c08",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "c09",
+    0.0,
+    1.5
+   ],
+   [
+    "B",
+    "c15",
+    0.0,
+    1.1
+   ],
+   [
+    "B",
+    "c10",
+    0.0,
+    1.0
+   ],
+   [
+    "C",
+    "c16",
+    0.0,
+    1.1
+   ],
+   [
+    "C",
+    "c11",
+    0.0,
+    1.3,
+    1.1
+   ],
+   [
+    "C",
+    "c17",
+    0.0,
+    1.1
+   ],
+   [
+    "C",
+    "c18",
+    0.0,
+    1.2
+   ],
+   [
+    "C",
+    "c11",
+    1.4,
+    1.3,
+    1.1
+   ],
+   [
+    "D",
+    "c12",
+    0.0,
+    1.7,
+    1.3
+   ],
+   [
+    "D",
+    "c19",
+    0.0,
+    1.1,
+    1.3
+   ],
+   [
+    "D",
+    "c12",
+    1.7,
+    1.3,
+    1.3
+   ]
+  ],
+  "first_transition": [
+   "wipeleft",
+   0.15
+  ],
+  "part_transitions": {
+   "B": [
+    "fadewhite",
+    0.22
+   ],
+   "C": [
+    "zoomin",
+    0.22
+   ],
+   "D": [
+    "fadewhite",
+    0.25
+   ]
+  },
+  "inner_transitions": [
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothleft",
+    0.14
+   ],
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothright",
+    0.14
+   ]
+  ]
+ },
+ "vo": {
+  "file": "final/vo2.wav",
+  "offset": 0.2,
+  "tail": 1.0,
+  "volume": 1.0,
+  "script": "You have watched every fight. Now put the whole cast on your wall, built with your own hands. Place one sparkling diamond at a time. It is calm, it is satisfying, and the sun makes every one glow. A Jujutsu Kaisen piece you made yourself. Right now it is just twenty six ninety nine, sixty one percent off. Get yours today."
+ },
+ "music": {
+  "file": "final/music.mp3",
+  "volume": 0.55,
+  "duck": true,
+  "prompt": "anime inspired, dark and stylish, Japanese instruments, driving but not loud, instrumental"
+ },
+ "sfx": {
+  "whoosh": "../../sfx/whoosh.mp3",
+  "whoosh_vol": 0.55,
+  "click": "../../sfx/click.mp3",
+  "click_vol": 0.35
+ },
+ "hook_text": {
+  "kind": "glitch",
+  "y": 120,
+  "size": 58
+ },
+ "text": [
+  {
+   "t0": 0.3,
+   "t1": 1.55,
+   "kind": "slash",
+   "text": "YOU'VE WATCHED|[EVERY FIGHT]",
+   "y": 930,
+   "size": 74
+  },
+  {
+   "t0": 1.94,
+   "t1": 5.2,
+   "kind": "pop",
+   "text": "NOW PUT THE WHOLE CAST|[ON YOUR WALL]",
+   "y": 930,
+   "size": 64,
+   "line_delays": [
+    0,
+    1.7
+   ]
+  },
+  {
+   "t0": 5.55,
+   "t1": 7.55,
+   "kind": "slash",
+   "text": "ONE [SPARKLING] DIAMOND|AT A TIME",
+   "y": 930,
+   "size": 64
+  },
+  {
+   "t0": 7.83,
+   "t1": 9.65,
+   "kind": "pop",
+   "text": "[CALM.]",
+   "y": 930,
+   "size": 110
+  },
+  {
+   "t0": 9.77,
+   "t1": 12.15,
+   "kind": "pop",
+   "text": "[SATISFYING.]",
+   "y": 930,
+   "size": 100
+  },
+  {
+   "t0": 12.31,
+   "t1": 14.55,
+   "kind": "slash",
+   "text": "THE SUN MAKES|[EVERY ONE GLOW]",
+   "y": 930,
+   "size": 70
+  },
+  {
+   "t0": 14.77,
+   "t1": 17.3,
+   "kind": "pop",
+   "text": "A JUJUTSU KAISEN PIECE|[YOU MADE YOURSELF]",
+   "y": 930,
+   "size": 58
+  },
+  {
+   "t0": 17.39,
+   "t1": 19.55,
+   "kind": "price",
+   "old": "$69.99",
+   "new": "$26.99",
+   "badge": "61% OFF",
+   "y": 1010
+  },
+  {
+   "t0": 19.58,
+   "kind": "cta",
+   "label": "SHOP NOW",
+   "url": "CRAFTHUB.COM",
+   "legal": "© Gege Akutami/Shueisha, JUJUTSU KAISEN Project",
+   "y": 1020
+  }
+ ],
+ "hooks": [
+  {
+   "n": 1,
+   "file": "final/hookB.mp4",
+   "dur": 3.0,
+   "text": "JUJUTSU KAISEN FANS|[THIS ONE IS FOR YOU]",
+   "line": "Jujutsu Kaisen fans, this one is for you!"
+  },
+  {
+   "n": 2,
+   "file": "v2/h2.mp4",
+   "dur": 3.0,
+   "text": "WAIT, IS THAT|[JUJUTSU KAISEN?!]",
+   "line": "Wait, is that a Jujutsu Kaisen painting?!",
+   "scene": "fan meeting, two women at the counter"
+  },
+  {
+   "n": 3,
+   "file": "v2/h3.mp4",
+   "dur": 3.0,
+   "text": "GOJO FANS|[YOU NEED THIS]",
+   "line": "Gojo fans, you need to see this!"
+  },
+  {
+   "n": 4,
+   "file": "v2/h4.mp4",
+   "dur": 3.0,
+   "text": "I MADE THIS|[MYSELF]",
+   "line": "I made this myself and I love it!"
+  },
+  {
+   "n": 5,
+   "file": "v2/h5.mp4",
+   "dur": 3.0,
+   "text": "STOP SCROLLING|[JUJUTSU KAISEN FANS]",
+   "line": "Stop scrolling, Jujutsu Kaisen fans!"
+  },
+  {
+   "n": 6,
+   "file": "v2/h6.mp4",
+   "dur": 3.0,
+   "text": "THE MOST|[RELAXING THING EVER]",
+   "line": "This is the most relaxing thing ever."
+  },
+  {
+   "n": 7,
+   "file": "v2/h7.mp4",
+   "dur": 3.0,
+   "text": "YOUR ANIME WALL|[IS MISSING THIS]",
+   "line": "Your anime wall is missing this."
+  },
+  {
+   "n": 8,
+   "file": "v2/h8.mp4",
+   "dur": 3.0,
+   "text": "$26.99 AND|[IT LOOKS LIKE THIS?]",
+   "line": "Twenty six ninety nine, and it looks like this?"
+  },
+  {
+   "n": 9,
+   "file": "v2/h9.mp4",
+   "dur": 3.0,
+   "text": "LOOK WHAT I MADE|[OF MY FAVORITE ANIME]",
+   "line": "Look what I made of my favorite anime!"
+  },
+  {
+   "n": 10,
+   "file": "v2/h10.mp4",
+   "dur": 3.0,
+   "text": "EVERY JUJUTSU KAISEN FAN|[NEEDS THIS]",
+   "line": "Every Jujutsu Kaisen fan needs this!"
+  }
+ ]
+}

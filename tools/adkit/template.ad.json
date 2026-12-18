@@ -1,0 +1,188 @@
+{
+ "job": "XX-000",
+ "product": "",
+ "line": "",
+ "workdir": "renders/XX-000",
+ "out_dir": "out",
+ "export_dir": "",
+ "export_name": "",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "loudness": -14,
+ "theme": {
+  "note": "Default: Poppins Bold, white words, red #F0281E highlight. Change per product world (DP-201 used Impact + pink/blue for anime).",
+  "font": "brand/fonts/Poppins-Bold.ttf",
+  "main": [
+   255,
+   255,
+   255
+  ],
+  "accent": [
+   240,
+   40,
+   30
+  ],
+  "glow": [
+   255,
+   255,
+   255
+  ],
+  "stroke": [
+   0,
+   0,
+   0
+  ],
+  "badge": [
+   240,
+   40,
+   30
+  ],
+  "button_from": [
+   240,
+   40,
+   30
+  ],
+  "button_to": [
+   255,
+   110,
+   60
+  ]
+ },
+ "body": {
+  "clips_dir": "clips",
+  "note": "part, clip, start s, length s, speed (1.3 = 30% slower). A open roll, B kit + first diamonds, C placing + sparkle, D finished. finish and review shots slower.",
+  "shots": [
+   [
+    "A",
+    "c01",
+    0.0,
+    1.0
+   ],
+   [
+    "B",
+    "c02",
+    0.0,
+    1.0
+   ],
+   [
+    "C",
+    "c03",
+    0.0,
+    1.0
+   ],
+   [
+    "D",
+    "c04",
+    0.0,
+    1.3,
+    1.3
+   ]
+  ],
+  "first_transition": [
+   "wipeleft",
+   0.15
+  ],
+  "part_transitions": {
+   "B": [
+    "fadewhite",
+    0.22
+   ],
+   "C": [
+    "zoomin",
+    0.22
+   ],
+   "D": [
+    "fadewhite",
+    0.25
+   ]
+  },
+  "inner_transitions": [
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothleft",
+    0.14
+   ],
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothright",
+    0.14
+   ]
+  ]
+ },
+ "vo": {
+  "file": "final/vo.wav",
+  "offset": 0.2,
+  "tail": 1.0,
+  "volume": 1.0,
+  "script": ""
+ },
+ "music": {
+  "file": "final/music.mp3",
+  "volume": 0.55,
+  "duck": true,
+  "prompt": ""
+ },
+ "sfx": {
+  "whoosh": "../../sfx/whoosh.mp3",
+  "whoosh_vol": 0.55,
+  "click": "../../sfx/click.mp3",
+  "click_vol": 0.35
+ },
+ "hook_text": {
+  "kind": "glitch",
+  "y": 120,
+  "size": 58
+ },
+ "text": [
+  {
+   "t0": 0.3,
+   "t1": 1.6,
+   "kind": "slash",
+   "text": "FIRST VO LINE|[KEY WORD]",
+   "y": 930,
+   "size": 70
+  },
+  {
+   "t0": 2.0,
+   "t1": 3.5,
+   "kind": "pop",
+   "text": "[ONE WORD.]",
+   "y": 930,
+   "size": 110
+  },
+  {
+   "t0": 14.0,
+   "t1": 16.0,
+   "kind": "price",
+   "old": "$XX.XX",
+   "new": "$XX.XX",
+   "badge": "XX% OFF",
+   "y": 1010
+  },
+  {
+   "t0": 16.1,
+   "kind": "cta",
+   "label": "SHOP NOW",
+   "url": "CRAFTHUB.COM",
+   "y": 1020
+  }
+ ],
+ "hooks": [
+  {
+   "n": 1,
+   "file": "hooks/h1.mp4",
+   "dur": 3.0,
+   "text": "LINE ONE|[LINE TWO]",
+   "line": "spoken hook line"
+  }
+ ]
+}
