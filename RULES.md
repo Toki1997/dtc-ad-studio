@@ -17,3 +17,5 @@ The starter rules below are common to most DTC video ads. Edit or delete any tha
 | 10 | Build in stages, the maker approves each | A full video nobody saw in pieces | Stills, then body, then hook 1, then more hooks |
 | 11 | Credits: quote first, log every batch | Surprise spend | Log each batch in `learnings/SPEND.md` (balance before and after) |
 | 12 | Never ship what you did not check | Skipped frame check | Read every sheet, say plainly what was only measured, not heard |
+
+| 13 | Always scan `hooks/hook_bank.json` first for every new product | Writing hooks from scratch without checking proven bank patterns | Scan `hooks/hook_bank.json`, pick the best-matching hook formula(s) for the product, research the product idea/angle, and adapt hooks accordingly (2026-12-19, owner) |
