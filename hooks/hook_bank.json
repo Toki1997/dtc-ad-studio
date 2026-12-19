@@ -1,4 +1,49 @@
 {
   "_how": "Every hook has a parent (null only for a first-of-its-kind hook). Add results after launch with tools/hook_bank.py result. Competitor hooks: source = competitor:<brand>.",
-  "hooks": []
+  "hooks": [
+    {
+      "id": "SC-001",
+      "line": "shadow-cross",
+      "source": "competitor:instagram",
+      "ad": "Instagram.mp4",
+      "on_screen": "My wife seeing|our cross 🥹",
+      "spoken": "",
+      "parent": null,
+      "note": "Reaction/reveal at front door: wife drops groceries in awe seeing illuminated wall cross casting Jesus shadow (16.1s)",
+      "results": {}
+    },
+    {
+      "id": "AP-001",
+      "line": "art-projector",
+      "source": "competitor:instagram",
+      "ad": "Instagram_(1).mp4",
+      "on_screen": "Painters are so hard|to buy gifts for... 🎨🎁",
+      "spoken": "",
+      "parent": null,
+      "note": "Gift + audience call-out POV on couch: partner hands over Canva at Home Art Projector box, unboxing in cozy living room/studio (13.1s)",
+      "results": {}
+    },
+    {
+      "id": "FM-001",
+      "line": "fridge-magnet",
+      "source": "competitor:instagram",
+      "ad": "Instagram_2.mp4",
+      "on_screen": "\"It's just a fridge magnet\"",
+      "spoken": "",
+      "parent": null,
+      "note": "Objection + ASMR unboxing: white-gloved hands roll and slice open giant red MARVEL foil pouch (20.6s)",
+      "results": {}
+    },
+    {
+      "id": "SC-002",
+      "line": "shadow-cross",
+      "source": "competitor:instagram",
+      "ad": "Instagram_(1)_2.mp4",
+      "on_screen": "POV: every car slows|down by your house ✝️🥹",
+      "spoken": "",
+      "parent": null,
+      "note": "Social proof / display at home POV from car driving by porch with glowing shadow cross, then product mount close-up (17.7s)",
+      "results": {}
+    }
+  ]
 }

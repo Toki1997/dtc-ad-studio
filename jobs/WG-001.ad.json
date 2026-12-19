@@ -1,0 +1,234 @@
+{
+ "job": "WG-001",
+ "product": "The Winglet",
+ "line": "winglet",
+ "workdir": "renders/WG-001",
+ "out_dir": "out",
+ "export_dir": "~/Downloads/Dec 18_The Winglet_Antigravity",
+ "export_name": "Dec 18_The Winglet_Antigravity",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "loudness": -14,
+ "theme": {
+  "note": "Unrattled Co. travel UGC: crisp white words, warm sun-gold highlight, deep charcoal stroke",
+  "font": "brand/fonts/Poppins-Bold.ttf",
+  "main": [
+   255,
+   255,
+   255
+  ],
+  "accent": [
+   255,
+   200,
+   95
+  ],
+  "glow": [
+   110,
+   195,
+   235
+  ],
+  "stroke": [
+   20,
+   24,
+   32
+  ],
+  "badge": [
+   36,
+   130,
+   195
+  ],
+  "button_from": [
+   36,
+   130,
+   195
+  ],
+  "button_to": [
+   24,
+   90,
+   150
+  ]
+ },
+ "body": {
+  "clips_dir": "clips",
+  "note": "Fast-paced multi-situation cuts (<5s each): A airport & unpack, B zipper & plane payoff, C toy tags, cafe, outdoor, couch, D full kit & offer",
+  "shots": [
+   [
+    "A",
+    "c01_gate",
+    0.0,
+    1.9
+   ],
+   [
+    "A",
+    "c02_unpack",
+    0.5,
+    1.9
+   ],
+   [
+    "B",
+    "c03_zipper",
+    0.0,
+    1.9
+   ],
+   [
+    "B",
+    "c04_plane_lap",
+    0.0,
+    2.5
+   ],
+   [
+    "C",
+    "c05_toy_tags",
+    0.5,
+    1.9
+   ],
+   [
+    "C",
+    "c06_cafe",
+    0.0,
+    2.0
+   ],
+   [
+    "C",
+    "c07_outdoor",
+    0.5,
+    2.0
+   ],
+   [
+    "C",
+    "c08_couch",
+    0.0,
+    2.0
+   ],
+   [
+    "D",
+    "c09_pack_away",
+    0.5,
+    2.8,
+    1.1
+   ]
+  ],
+  "first_transition": [
+   "wipeleft",
+   0.15
+  ],
+  "part_transitions": {
+   "B": [
+    "fadewhite",
+    0.18
+   ],
+   "C": [
+    "zoomin",
+    0.18
+   ],
+   "D": [
+    "fadewhite",
+    0.2
+   ]
+  },
+  "inner_transitions": [
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothleft",
+    0.12
+   ],
+   [
+    "fade",
+    0.1
+   ],
+   [
+    "smoothright",
+    0.12
+   ]
+  ]
+ },
+ "vo": {
+  "file": "final/vo.wav",
+  "offset": 0.2,
+  "tail": 0.7,
+  "volume": 1.0,
+  "script": "Traveling with a baby does not have to wreck your arms. The Winglet wraps around your waist in seconds, giving your little one a cozy seat right on your lap. Adjust the zipper for feeding or play, clip on a toy, and pack it into one sleek bag. Ninety nine ninety nine. Get yours today."
+ },
+ "music": {
+  "file": "final/music.mp3",
+  "volume": 0.5,
+  "duck": true,
+  "prompt": "warm upbeat acoustic guitar and light percussion travel UGC instrumental, positive, steady rhythm for fast cuts, no vocals, not loud"
+ },
+ "sfx": {
+  "whoosh": "../../sfx/whoosh.mp3",
+  "whoosh_vol": 0.5,
+  "click": "../../sfx/click.mp3",
+  "click_vol": 0.35
+ },
+ "hook_text": {
+  "kind": "glitch",
+  "y": 130,
+  "size": 48
+ },
+ "text": [
+  {
+   "t0": 0.2,
+   "t1": 3.4,
+   "kind": "slash",
+   "text": "WRAPS AROUND YOUR WAIST|[IN SECONDS]",
+   "y": 930,
+   "size": 44
+  },
+  {
+   "t0": 3.6,
+   "t1": 7.5,
+   "kind": "pop",
+   "text": "COZY LAP SEAT|[0 TO 36 MONTHS]",
+   "y": 930,
+   "size": 52
+  },
+  {
+   "t0": 7.7,
+   "t1": 10.8,
+   "kind": "slash",
+   "text": "ZIPPER ADJUSTS|[FOR FEEDING & PLAY]",
+   "y": 930,
+   "size": 48
+  },
+  {
+   "t0": 11.0,
+   "t1": 14.3,
+   "kind": "pop",
+   "text": "AIRPLANE · CAFE|[OUTDOORS · HOME]",
+   "y": 930,
+   "size": 50
+  },
+  {
+   "t0": 14.5,
+   "t1": 16.5,
+   "kind": "price",
+   "old": "",
+   "new": "$99.99",
+   "badge": "BAG INCLUDED",
+   "y": 1000
+  },
+  {
+   "t0": 16.55,
+   "kind": "cta",
+   "label": "SHOP NOW",
+   "url": "UNRATTLEDCO.COM",
+   "y": 1020
+  }
+ ],
+ "hooks": [
+  {
+   "n": 1,
+   "file": "hooks/h01.mp4",
+   "dur": 2.8,
+   "text": "FLYING WITH A TODDLER?|[SAVE YOUR ARMS.]",
+   "line": "Flying with a toddler? Save your arms."
+  }
+ ]
+}

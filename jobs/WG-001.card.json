@@ -1,0 +1,24 @@
+{
+ "id": "WG-001",
+ "hero": "The Winglet",
+ "line": "winglet",
+ "product": "The Winglet",
+ "made": "Dec 18",
+ "made_by": "Antigravity",
+ "credits": "",
+ "ad_name": "WG-001 - Dec 18 - winglet - The Winglet - Antigravity - H<n>",
+ "summary": "",
+ "now": "",
+ "steps": [
+  {
+   "t": "Reference analysis",
+   "s": "doing"
+  }
+ ],
+ "truth": {},
+ "checks": [],
+ "hooks": [],
+ "body": [],
+ "exported": "",
+ "status": "review"
+}

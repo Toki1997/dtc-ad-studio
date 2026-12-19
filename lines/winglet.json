@@ -1,0 +1,14 @@
+{
+  "id": "winglet",
+  "name": "The Winglet (Unrattled Co.)",
+  "collection": "https://unrattledco.com/products/the-winglet",
+  "material": "Cool Gray 100% polyester quilted/padded lap infant pillow seat with wide padded waistband (gray mesh inner lining, adjusts up to 52 in), center zipper seat pad, 3 white/gray toy tag loops, and black 13x9 in water/stain-resistant nylon travel backpack.",
+  "use": "Buckle/wrap the wide waistband around the parent's waist, adjust the center zipper for feeding, relaxing, playing, or sitting, and seat the baby/toddler (newborn to 36 mos, up to 40 lbs) on your lap.",
+  "box": "No retail box shown on page; comes packed in its black UNRATTLED nylon travel backpack.",
+  "kit_includes": "The Winglet Cool Gray lap infant pillow seat (with Comfort Pillow, 40x4 in adjustable waistband, 3 toy tags, zipper feature) + 13x9 in black nylon travel bag with 2 mesh bottle side pockets and internal mesh pocket. Add-ons (One-Trip Clip, Travel Teether, Toy Tether 3-pack) sold separately.",
+  "ad_name_rule": "<ID> - Mon D - <Line> - <Product> - <Maker> - H<n>",
+  "cpa_cap": 35,
+  "currency": "USD",
+  "banned": ["cures", "guaranteed", "safest in the world", "car seat replacement", "FDA approved", "sleep safely unattended"],
+  "bible": "bibles/winglet.md"
+}
